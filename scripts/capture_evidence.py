@@ -17,6 +17,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--env", choices=["compose", "k8s"], required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--skip-apps", action="store_true", help="não fotografa os front-ends (útil quando um está parado de propósito)")
     ap.add_argument("--wait", type=int, default=45, help="segundos para o dashboard acumular dados")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
@@ -27,7 +28,8 @@ def main():
 
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport={"width": 1800, "height": 2900}, locale="pt-BR")
+        ctx = b.new_context(viewport={"width": 1800, "height": 2900}, locale="pt-BR",
+                              device_scale_factor=2)  # prints em alta resolução
         pg = ctx.new_page()
 
         # --- Grafana: login
@@ -64,6 +66,8 @@ def main():
         for name, url in [("08-app-admin", "http://localhost:8080"),
                           ("09-app-estudante", "http://localhost:8082"),
                           ("10-app-motorista", "http://localhost:8083")]:
+            if a.skip_apps:
+                break
             pg.goto(url)
             time.sleep(4)
             pg.screenshot(path=str(out / f"{name}.png"))
