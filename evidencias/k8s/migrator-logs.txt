@@ -1,0 +1,60 @@
+psql:/migrations/0023_paradas_e_troca_de_rota.sql:149: NOTICE:  policy "troca_propria_insert" for relation "public.troca_rota" does not exist, skipping
+psql:/migrations/0023_paradas_e_troca_de_rota.sql:154: NOTICE:  policy "troca_motorista_select" for relation "public.troca_rota" does not exist, skipping
+[migrator] aplicando: 0024_conversas.sql
+psql:/migrations/0024_conversas.sql:92: NOTICE:  trigger "conversa_toca" for relation "public.conversa_mensagem" does not exist, skipping
+psql:/migrations/0024_conversas.sql:140: NOTICE:  policy "conversa_select" for relation "public.conversa" does not exist, skipping
+psql:/migrations/0024_conversas.sql:144: NOTICE:  policy "conversa_staff" for relation "public.conversa" does not exist, skipping
+psql:/migrations/0024_conversas.sql:148: NOTICE:  policy "conversa_msg_select" for relation "public.conversa_mensagem" does not exist, skipping
+psql:/migrations/0024_conversas.sql:152: NOTICE:  policy "conversa_msg_insert" for relation "public.conversa_mensagem" does not exist, skipping
+[migrator] aplicando: 0025_conversas_nomes_e_exemplo.sql
+psql:/migrations/0025_conversas_nomes_e_exemplo.sql:144: NOTICE:  Rota 123aad12-61df-44a5-9ecc-49197bfd4cb1 em andamento, com 4 paradas e posicao de GPS.
+[migrator] aplicando: 0026_remove_sobrecargas.sql
+        funcao         | versoes |                                            assinaturas                                            
+-----------------------+---------+---------------------------------------------------------------------------------------------------
+ cancelar_presenca     |       1 | p_estudante_id uuid, p_trecho text, p_motivo text, p_data date, p_motivo_tipo motivo_cancelamento
+ confirmar_presenca    |       1 | p_estudante_id uuid, p_trecho text, p_data date
+ minha_rota            |       1 | p_data date
+ motorista_da_alocacao |       1 | p_estudante_id uuid, p_data date
+(4 rows)
+
+[migrator] aplicando: 0027_conversas_motivos_geofence.sql
+psql:/migrations/0027_conversas_motivos_geofence.sql:222: NOTICE:  policy "motivo_conversa_select" for relation "public.motivo_conversa" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:226: NOTICE:  policy "motivo_conversa_staff" for relation "public.motivo_conversa" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:711: NOTICE:  policy "notificacao_propria_select" for relation "public.notificacao" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:716: NOTICE:  policy "notificacao_propria_update" for relation "public.notificacao" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:720: NOTICE:  policy "notificacao_staff" for relation "public.notificacao" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:770: NOTICE:  trigger "notifica_validacao" for relation "public.estudante" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:829: NOTICE:  trigger "notifica_mensagem" for relation "public.conversa_mensagem" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:847: NOTICE:  policy "push_propria" for relation "public.push_inscricao" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:977: NOTICE:  policy "passagem_select" for relation "public.passagem_universidade" does not exist, skipping
+psql:/migrations/0027_conversas_motivos_geofence.sql:1114: NOTICE:  trigger "geofence_universidade" for relation "public.localizacao_rota" does not exist, skipping
+[migrator] aplicando: 0028_status_veiculo_automatico.sql
+psql:/migrations/0028_status_veiculo_automatico.sql:64: NOTICE:  trigger "trg_rota_status_veiculo" for relation "public.rota" does not exist, skipping
+psql:/migrations/0028_status_veiculo_automatico.sql:91: NOTICE:  trigger "trg_veiculo_status_coerente" for relation "public.veiculo" does not exist, skipping
+ sincronizar_status_veiculo 
+----------------------------
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+(7 rows)
+
+[migrator] aplicando: 0029_links_dos_apps.sql
+[migrator] aplicando: 0030_distribuicao_por_horario_do_dia.sql
+[migrator] aplicando: 0031_mensagem_direta_da_secretaria.sql
+psql:/migrations/0031_mensagem_direta_da_secretaria.sql:27: NOTICE:  constraint "conversa_direta_tem_participante" of relation "conversa" does not exist, skipping
+[migrator] aplicando: 0032_rotas_por_dia_manual.sql
+[migrator] aplicando: 0033_fila_manual_volta_para_distribuicao.sql
+[migrator] aplicando: 0034_paradas_ida_e_volta.sql
+psql:/migrations/0034_paradas_ida_e_volta.sql:27: NOTICE:  constraint "parada_rota_rota_trecho_ordem_key" of relation "parada_rota" does not exist, skipping
+[migrator] aplicando: 0035_motorista_conversa_documentos_e_rota.sql
+psql:/migrations/0035_motorista_conversa_documentos_e_rota.sql:150: NOTICE:  trigger "trg_config_documentos_motorista" for relation "public.configuracao_sistema" does not exist, skipping
+[migrator] aplicando: 0036_acessos_autorizados_e_senha.sql
+[migrator] aplicando: 0037_situacao_do_estudante.sql
+psql:/migrations/0037_situacao_do_estudante.sql:97: NOTICE:  trigger "trg_estudante_situacao" for relation "public.estudante" does not exist, skipping
+[migrator] configurando papel gtporte_monitor
+[migrator] criando administrador admin@gtporte.local
+[migrator] concluído
