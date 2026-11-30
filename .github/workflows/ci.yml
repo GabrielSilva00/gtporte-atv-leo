@@ -32,6 +32,7 @@ jobs:
         with:
           dockerfile: docker/web/Dockerfile
           failure-threshold: error
+          ignore: DL3020   # ADD de URL git é intencional (baixa o código do GitHub)
 
       - name: Docker Compose válido
         run: |
