@@ -1,1 +1,82 @@
 alert-sink-1  | Listening on ports 8080 for http, and 8443 for https.
+alert-sink-1  | {
+alert-sink-1  |     "path": "/",
+alert-sink-1  |     "headers": {
+alert-sink-1  |         "host": "alert-sink:8080",
+alert-sink-1  |         "user-agent": "Grafana",
+alert-sink-1  |         "content-length": "2762",
+alert-sink-1  |         "content-type": "application/json",
+alert-sink-1  |         "accept-encoding": "gzip"
+alert-sink-1  |     },
+alert-sink-1  |     "method": "POST",
+alert-sink-1  |     "body": "{\"receiver\":\"gtporte-webhook\",\"status\":\"firing\",\"alerts\":[{\"status\":\"firing\",\"labels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"grafana_folder\":\"GTPORTE\",\"instance\":\"exporter-gtporte:9200\",\"job\":\"gtporte\",\"severity\":\"critical\",\"target\":\"web-estudante\"},\"annotations\":{\"summary\":\"O componente web-estudante não responde ao probe há mais de 2 minutos\"},\"startsAt\":\"2026-11-30T15:37:30Z\",\"endsAt\":\"0001-01-01T00:00:00Z\",\"generatorURL\":\"http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\",\"fingerprint\":\"1ada28f3ba92e116\",\"silenceURL\":\"http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DComponente+GTPORTE+fora+do+ar\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=instance%3Dexporter-gtporte%3A9200\\u0026matcher=job%3Dgtporte\\u0026matcher=severity%3Dcritical\\u0026matcher=target%3Dweb-estudante\\u0026orgId=1\",\"dashboardURL\":\"\",\"panelURL\":\"\",\"values\":{\"A\":0,\"B\":0,\"C\":1},\"valueString\":\"[ var='A' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=0 ], [ var='B' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=0 ], [ var='C' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=1 ]\"}],\"groupLabels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"target\":\"web-estudante\"},\"commonLabels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"grafana_folder\":\"GTPORTE\",\"instance\":\"exporter-gtporte:9200\",\"job\":\"gtporte\",\"severity\":\"critical\",\"target\":\"web-estudante\"},\"commonAnnotations\":{\"summary\":\"O componente web-estudante não responde ao probe há mais de 2 minutos\"},\"externalURL\":\"http://localhost:3000/\",\"version\":\"1\",\"groupKey\":\"{}/{}:{alertname=\\\"Componente GTPORTE fora do ar\\\", target=\\\"web-estudante\\\"}\",\"truncatedAlerts\":0,\"orgId\":1,\"title\":\"[FIRING:1] Componente GTPORTE fora do ar web-estudante (GTPORTE exporter-gtporte:9200 gtporte critical)\",\"state\":\"alerting\",\"message\":\"**Firing**\\n\\nValue: A=0, B=0, C=1\\nLabels:\\n - alertname = Componente GTPORTE fora do ar\\n - grafana_folder = GTPORTE\\n - instance = exporter-gtporte:9200\\n - job = gtporte\\n - severity = critical\\n - target = web-estudante\\nAnnotations:\\n - summary = O componente web-estudante não responde ao probe há mais de 2 minutos\\nSource: http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DComponente+GTPORTE+fora+do+ar\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=instance%3Dexporter-gtporte%3A9200\\u0026matcher=job%3Dgtporte\\u0026matcher=severity%3Dcritical\\u0026matcher=target%3Dweb-estudante\\u0026orgId=1\\n\"}",
+alert-sink-1  |     "fresh": false,
+alert-sink-1  |     "hostname": "alert-sink",
+alert-sink-1  |     "ip": "::ffff:172.18.0.14",
+alert-sink-1  |     "ips": [],
+alert-sink-1  |     "protocol": "http",
+alert-sink-1  |     "query": {},
+alert-sink-1  |     "subdomains": [],
+alert-sink-1  |     "xhr": false,
+alert-sink-1  |     "os": {
+alert-sink-1  |         "hostname": "af46fc569f57"
+alert-sink-1  |     },
+alert-sink-1  |     "connection": {},
+alert-sink-1  |     "json": {
+alert-sink-1  |         "receiver": "gtporte-webhook",
+alert-sink-1  |         "status": "firing",
+alert-sink-1  |         "alerts": [
+alert-sink-1  |             {
+alert-sink-1  |                 "status": "firing",
+alert-sink-1  |                 "labels": {
+alert-sink-1  |                     "alertname": "Componente GTPORTE fora do ar",
+alert-sink-1  |                     "grafana_folder": "GTPORTE",
+alert-sink-1  |                     "instance": "exporter-gtporte:9200",
+alert-sink-1  |                     "job": "gtporte",
+alert-sink-1  |                     "severity": "critical",
+alert-sink-1  |                     "target": "web-estudante"
+alert-sink-1  |                 },
+alert-sink-1  |                 "annotations": {
+alert-sink-1  |                     "summary": "O componente web-estudante não responde ao probe há mais de 2 minutos"
+alert-sink-1  |                 },
+alert-sink-1  |                 "startsAt": "2026-11-30T15:37:30Z",
+alert-sink-1  |                 "endsAt": "0001-01-01T00:00:00Z",
+alert-sink-1  |                 "generatorURL": "http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1",
+alert-sink-1  |                 "fingerprint": "1ada28f3ba92e116",
+alert-sink-1  |                 "silenceURL": "http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DComponente+GTPORTE+fora+do+ar&matcher=grafana_folder%3DGTPORTE&matcher=instance%3Dexporter-gtporte%3A9200&matcher=job%3Dgtporte&matcher=severity%3Dcritical&matcher=target%3Dweb-estudante&orgId=1",
+alert-sink-1  |                 "dashboardURL": "",
+alert-sink-1  |                 "panelURL": "",
+alert-sink-1  |                 "values": {
+alert-sink-1  |                     "A": 0,
+alert-sink-1  |                     "B": 0,
+alert-sink-1  |                     "C": 1
+alert-sink-1  |                 },
+alert-sink-1  |                 "valueString": "[ var='A' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=0 ], [ var='B' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=0 ], [ var='C' labels={__name__=gtporte_probe_success, instance=exporter-gtporte:9200, job=gtporte, target=web-estudante} value=1 ]"
+alert-sink-1  |             }
+alert-sink-1  |         ],
+alert-sink-1  |         "groupLabels": {
+alert-sink-1  |             "alertname": "Componente GTPORTE fora do ar",
+alert-sink-1  |             "target": "web-estudante"
+alert-sink-1  |         },
+alert-sink-1  |         "commonLabels": {
+alert-sink-1  |             "alertname": "Componente GTPORTE fora do ar",
+alert-sink-1  |             "grafana_folder": "GTPORTE",
+alert-sink-1  |             "instance": "exporter-gtporte:9200",
+alert-sink-1  |             "job": "gtporte",
+alert-sink-1  |             "severity": "critical",
+alert-sink-1  |             "target": "web-estudante"
+alert-sink-1  |         },
+alert-sink-1  |         "commonAnnotations": {
+alert-sink-1  |             "summary": "O componente web-estudante não responde ao probe há mais de 2 minutos"
+alert-sink-1  |         },
+alert-sink-1  |         "externalURL": "http://localhost:3000/",
+alert-sink-1  |         "version": "1",
+alert-sink-1  |         "groupKey": "{}/{}:{alertname=\"Componente GTPORTE fora do ar\", target=\"web-estudante\"}",
+alert-sink-1  |         "truncatedAlerts": 0,
+alert-sink-1  |         "orgId": 1,
+alert-sink-1  |         "title": "[FIRING:1] Componente GTPORTE fora do ar web-estudante (GTPORTE exporter-gtporte:9200 gtporte critical)",
+alert-sink-1  |         "state": "alerting",
+alert-sink-1  |         "message": "**Firing**\n\nValue: A=0, B=0, C=1\nLabels:\n - alertname = Componente GTPORTE fora do ar\n - grafana_folder = GTPORTE\n - instance = exporter-gtporte:9200\n - job = gtporte\n - severity = critical\n - target = web-estudante\nAnnotations:\n - summary = O componente web-estudante não responde ao probe há mais de 2 minutos\nSource: http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DComponente+GTPORTE+fora+do+ar&matcher=grafana_folder%3DGTPORTE&matcher=instance%3Dexporter-gtporte%3A9200&matcher=job%3Dgtporte&matcher=severity%3Dcritical&matcher=target%3Dweb-estudante&orgId=1\n"
+alert-sink-1  |     }
+alert-sink-1  | }
+alert-sink-1  | ::ffff:172.18.0.14 - - [30/Nov/2026:15:37:40 +0000] "POST / HTTP/1.1" 200 6577 "-" "Grafana"
