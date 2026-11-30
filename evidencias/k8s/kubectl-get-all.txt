@@ -1,120 +1,120 @@
 NAME                    STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
-gtporte-control-plane   Ready    control-plane   5m47s   v1.35.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
-gtporte-worker          Ready    <none>          5m36s   v1.35.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
-gtporte-worker2         Ready    <none>          5m36s   v1.35.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
+gtporte-control-plane   Ready    control-plane   7m3s    v1.35.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
+gtporte-worker          Ready    <none>          6m48s   v1.35.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
+gtporte-worker2         Ready    <none>          6m48s   v1.35.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1020-azure   containerd://2.2.0
 
 NAME                 STATUS   AGE
-default              Active   5m48s
-gtporte              Active   3m6s
-kube-node-lease      Active   5m48s
-kube-public          Active   5m48s
-kube-system          Active   5m48s
-local-path-storage   Active   5m43s
-monitoring           Active   3m6s
+default              Active   7m3s
+gtporte              Active   3m58s
+kube-node-lease      Active   7m3s
+kube-public          Active   7m3s
+kube-system          Active   7m3s
+local-path-storage   Active   6m59s
+monitoring           Active   3m58s
 
-NAME                                    READY   STATUS      RESTARTS   AGE
-pod/auth-7b48bff94b-sbg2h               1/1     Running     0          3m5s
-pod/db-0                                1/1     Running     0          3m3s
-pod/exporter-gtporte-7d5b89468b-v8vpf   1/1     Running     0          3m5s
-pod/exporter-postgres-9bcdbdf7b-wtn9v   1/1     Running     0          3m5s
-pod/gateway-8494cbbbf8-2447h            2/2     Running     0          3m5s
-pod/gateway-8494cbbbf8-dj9pl            2/2     Running     0          3m5s
-pod/migrator-x28j4                      0/1     Completed   3          3m2s
-pod/rest-646c6ccb87-cjr2l               1/1     Running     0          3m5s
-pod/rest-646c6ccb87-d9md6               1/1     Running     0          3m5s
-pod/storage-d5bf7c6d-jx2p9              1/1     Running     0          3m5s
-pod/web-admin-6bb6b4659f-bzlmw          2/2     Running     0          3m5s
-pod/web-admin-6bb6b4659f-mhb9h          2/2     Running     0          3m5s
-pod/web-estudante-7896f69fcf-c5jmh      2/2     Running     0          3m4s
-pod/web-estudante-7896f69fcf-gkdr2      2/2     Running     0          3m4s
-pod/web-motorista-5cc4bbdf7-dqklf       2/2     Running     0          3m4s
-pod/web-motorista-5cc4bbdf7-t497v       2/2     Running     0          3m4s
+NAME                                     READY   STATUS      RESTARTS   AGE
+pod/auth-6ddc556f78-rxfvh                1/1     Running     0          3m57s
+pod/db-0                                 1/1     Running     0          3m53s
+pod/exporter-gtporte-6cd7bdd698-wrl9r    1/1     Running     0          3m57s
+pod/exporter-postgres-7c56777756-pt5l4   1/1     Running     0          3m57s
+pod/gateway-8494cbbbf8-gh7c8             2/2     Running     0          3m57s
+pod/gateway-8494cbbbf8-rpzms             2/2     Running     0          3m57s
+pod/migrator-2p7gx                       0/1     Completed   3          3m53s
+pod/rest-589fd68f55-7b6cb                1/1     Running     0          3m56s
+pod/rest-589fd68f55-shd6v                1/1     Running     0          3m57s
+pod/storage-54f5bdd9c6-fkbpq             1/1     Running     0          3m56s
+pod/web-admin-55ffdb77d7-6tkhn           2/2     Running     0          3m55s
+pod/web-admin-55ffdb77d7-dwnqr           2/2     Running     0          3m56s
+pod/web-estudante-65696b5959-49drb       2/2     Running     0          3m55s
+pod/web-estudante-65696b5959-slbcq       2/2     Running     0          3m55s
+pod/web-motorista-665f47f677-7pqdg       2/2     Running     0          3m55s
+pod/web-motorista-665f47f677-q7dtw       2/2     Running     0          3m55s
 
 NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
-service/auth               ClusterIP   10.96.200.182   <none>        9999/TCP         3m5s
-service/db                 ClusterIP   None            <none>        5432/TCP         3m5s
-service/exporter-gtporte   ClusterIP   10.96.98.118    <none>        9200/TCP         3m5s
-service/gateway            NodePort    10.96.198.110   <none>        8000:30800/TCP   3m5s
-service/rest               ClusterIP   10.96.50.9      <none>        3000/TCP         3m5s
-service/storage            ClusterIP   10.96.28.87     <none>        5000/TCP         3m5s
-service/web-admin          NodePort    10.96.4.223     <none>        8080:30080/TCP   3m5s
-service/web-estudante      NodePort    10.96.239.186   <none>        8080:30082/TCP   3m5s
-service/web-motorista      NodePort    10.96.150.96    <none>        8080:30083/TCP   3m5s
+service/auth               ClusterIP   10.96.99.169    <none>        9999/TCP         3m58s
+service/db                 ClusterIP   None            <none>        5432/TCP         3m58s
+service/exporter-gtporte   ClusterIP   10.96.161.216   <none>        9200/TCP         3m58s
+service/gateway            NodePort    10.96.89.255    <none>        8000:30800/TCP   3m58s
+service/rest               ClusterIP   10.96.132.12    <none>        3000/TCP         3m58s
+service/storage            ClusterIP   10.96.207.76    <none>        5000/TCP         3m58s
+service/web-admin          NodePort    10.96.185.193   <none>        8080:30080/TCP   3m58s
+service/web-estudante      NodePort    10.96.146.183   <none>        8080:30082/TCP   3m58s
+service/web-motorista      NodePort    10.96.187.235   <none>        8080:30083/TCP   3m58s
 
 NAME                                READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/auth                1/1     1            1           3m5s
-deployment.apps/exporter-gtporte    1/1     1            1           3m5s
-deployment.apps/exporter-postgres   1/1     1            1           3m5s
-deployment.apps/gateway             2/2     2            2           3m5s
-deployment.apps/rest                2/2     2            2           3m5s
-deployment.apps/storage             1/1     1            1           3m5s
-deployment.apps/web-admin           2/2     2            2           3m5s
-deployment.apps/web-estudante       2/2     2            2           3m5s
-deployment.apps/web-motorista       2/2     2            2           3m5s
+deployment.apps/auth                1/1     1            1           3m57s
+deployment.apps/exporter-gtporte    1/1     1            1           3m57s
+deployment.apps/exporter-postgres   1/1     1            1           3m57s
+deployment.apps/gateway             2/2     2            2           3m57s
+deployment.apps/rest                2/2     2            2           3m57s
+deployment.apps/storage             1/1     1            1           3m57s
+deployment.apps/web-admin           2/2     2            2           3m56s
+deployment.apps/web-estudante       2/2     2            2           3m56s
+deployment.apps/web-motorista       2/2     2            2           3m55s
 
-NAME                                          DESIRED   CURRENT   READY   AGE
-replicaset.apps/auth-7b48bff94b               1         1         1       3m5s
-replicaset.apps/exporter-gtporte-7d5b89468b   1         1         1       3m5s
-replicaset.apps/exporter-postgres-9bcdbdf7b   1         1         1       3m5s
-replicaset.apps/gateway-8494cbbbf8            2         2         2       3m5s
-replicaset.apps/rest-646c6ccb87               2         2         2       3m5s
-replicaset.apps/storage-d5bf7c6d              1         1         1       3m5s
-replicaset.apps/web-admin-6bb6b4659f          2         2         2       3m5s
-replicaset.apps/web-estudante-7896f69fcf      2         2         2       3m5s
-replicaset.apps/web-motorista-5cc4bbdf7       2         2         2       3m4s
+NAME                                           DESIRED   CURRENT   READY   AGE
+replicaset.apps/auth-6ddc556f78                1         1         1       3m57s
+replicaset.apps/exporter-gtporte-6cd7bdd698    1         1         1       3m57s
+replicaset.apps/exporter-postgres-7c56777756   1         1         1       3m57s
+replicaset.apps/gateway-8494cbbbf8             2         2         2       3m57s
+replicaset.apps/rest-589fd68f55                2         2         2       3m57s
+replicaset.apps/storage-54f5bdd9c6             1         1         1       3m56s
+replicaset.apps/web-admin-55ffdb77d7           2         2         2       3m56s
+replicaset.apps/web-estudante-65696b5959       2         2         2       3m55s
+replicaset.apps/web-motorista-665f47f677       2         2         2       3m55s
 
 NAME                  READY   AGE
-statefulset.apps/db   1/1     3m3s
+statefulset.apps/db   1/1     3m54s
 
 NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
-horizontalpodautoscaler.autoscaling/web-admin   Deployment/web-admin   cpu: 5%/70%   2         5         2          3m3s
+horizontalpodautoscaler.autoscaling/web-admin   Deployment/web-admin   cpu: 5%/70%   2         5         2          3m53s
 
 NAME                 STATUS     COMPLETIONS   DURATION   AGE
-job.batch/migrator   Complete   1/1           2m23s      3m3s
+job.batch/migrator   Complete   1/1           2m24s      3m53s
 
 NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/data-db-0      Bound    pvc-85b39801-75c6-4fbb-bf19-fe2222db0824   5Gi        RWO            standard       <unset>                 3m3s
-persistentvolumeclaim/storage-data   Bound    pvc-079430cb-a709-4245-9b50-f94de791d20c   5Gi        RWO            standard       <unset>                 3m5s
+persistentvolumeclaim/data-db-0      Bound    pvc-92621d25-4771-4d1f-b940-1517b073cc0c   5Gi        RWO            standard       <unset>                 3m53s
+persistentvolumeclaim/storage-data   Bound    pvc-ede3b168-d886-4ff3-9bb2-3da1682f1e51   5Gi        RWO            standard       <unset>                 3m57s
 
 NAME                                  DATA   AGE
-configmap/db-init-gkgmkt598h          2      3m6s
-configmap/gateway-conf-454ghbfhdf     1      3m6s
-configmap/gtporte-config-dbbk2hgmm8   4      3m6s
-configmap/kube-root-ca.crt            1      3m6s
+configmap/db-init-gkgmkt598h          2      3m58s
+configmap/gateway-conf-454ghbfhdf     1      3m58s
+configmap/gtporte-config-dbbk2hgmm8   4      3m58s
+configmap/kube-root-ca.crt            1      3m58s
 
 NAME                                TYPE     DATA   AGE
-secret/gtporte-secrets-8tgg54h4tc   Opaque   8      3m5s
+secret/gtporte-secrets-hg8hbck5td   Opaque   8      3m58s
 
 NAME                                      READY   STATUS    RESTARTS   AGE
-pod/alert-sink-76d7594b5f-ddngd           1/1     Running   0          3m4s
-pod/grafana-6cb95f47c-dqnkz               1/1     Running   0          3m4s
-pod/kube-state-metrics-56fc8fb956-rmxdl   1/1     Running   0          3m4s
-pod/node-exporter-b2hf8                   1/1     Running   0          3m3s
-pod/node-exporter-bjwjr                   1/1     Running   0          3m3s
-pod/node-exporter-gzzlx                   1/1     Running   0          3m3s
-pod/prometheus-5bcb79fbb-4bnhq            1/1     Running   0          3m3s
+pod/alert-sink-76d7594b5f-dsglg           1/1     Running   0          3m56s
+pod/grafana-865b4fccd8-8mckn              1/1     Running   0          3m55s
+pod/kube-state-metrics-56fc8fb956-wgsxr   1/1     Running   0          3m55s
+pod/node-exporter-268zc                   1/1     Running   0          3m54s
+pod/node-exporter-57rfm                   1/1     Running   0          3m54s
+pod/node-exporter-cmcn4                   1/1     Running   0          3m54s
+pod/prometheus-5bcb79fbb-xjfvs            1/1     Running   0          3m55s
 
 NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
-service/alert-sink           ClusterIP   10.96.39.17     <none>        8080/TCP         3m5s
-service/grafana              NodePort    10.96.246.104   <none>        3000:30300/TCP   3m5s
-service/kube-state-metrics   ClusterIP   10.96.205.81    <none>        8080/TCP         3m5s
-service/prometheus           NodePort    10.96.145.14    <none>        9090:30900/TCP   3m5s
+service/alert-sink           ClusterIP   10.96.24.206    <none>        8080/TCP         3m59s
+service/grafana              NodePort    10.96.90.181    <none>        3000:30300/TCP   3m59s
+service/kube-state-metrics   ClusterIP   10.96.22.225    <none>        8080/TCP         3m58s
+service/prometheus           NodePort    10.96.125.143   <none>        9090:30900/TCP   3m58s
 
 NAME                           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
-daemonset.apps/node-exporter   3         3         3       3            3           <none>          3m3s
+daemonset.apps/node-exporter   3         3         3       3            3           <none>          3m54s
 
 NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/alert-sink           1/1     1            1           3m5s
-deployment.apps/grafana              1/1     1            1           3m4s
-deployment.apps/kube-state-metrics   1/1     1            1           3m4s
-deployment.apps/prometheus           1/1     1            1           3m4s
+deployment.apps/alert-sink           1/1     1            1           3m56s
+deployment.apps/grafana              1/1     1            1           3m56s
+deployment.apps/kube-state-metrics   1/1     1            1           3m55s
+deployment.apps/prometheus           1/1     1            1           3m55s
 
 NAME                                            DESIRED   CURRENT   READY   AGE
-replicaset.apps/alert-sink-76d7594b5f           1         1         1       3m4s
-replicaset.apps/grafana-6cb95f47c               1         1         1       3m4s
-replicaset.apps/kube-state-metrics-56fc8fb956   1         1         1       3m4s
-replicaset.apps/prometheus-5bcb79fbb            1         1         1       3m3s
+replicaset.apps/alert-sink-76d7594b5f           1         1         1       3m56s
+replicaset.apps/grafana-865b4fccd8              1         1         1       3m55s
+replicaset.apps/kube-state-metrics-56fc8fb956   1         1         1       3m55s
+replicaset.apps/prometheus-5bcb79fbb            1         1         1       3m55s
 
 NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/grafana-data      Bound    pvc-66e8d7a9-e010-49e1-b005-1137c121a3aa   2Gi        RWO            standard       <unset>                 3m5s
-persistentvolumeclaim/prometheus-data   Bound    pvc-32b05bbc-5a4a-4eeb-b027-11e4d746ff46   5Gi        RWO            standard       <unset>                 3m5s
+persistentvolumeclaim/grafana-data      Bound    pvc-a803dd7c-1d7d-4264-a13a-400f9c17b7b7   2Gi        RWO            standard       <unset>                 3m58s
+persistentvolumeclaim/prometheus-data   Bound    pvc-e1dd2420-55ff-4267-abcc-75f4a6573c7d   5Gi        RWO            standard       <unset>                 3m58s
