@@ -1,0 +1,6 @@
+IMAGE                          ID             DISK USAGE   CONTENT SIZE   EXTRA
+gtporte/exporter:latest        e74028a867c1        210MB         51.8MB   U    
+gtporte/migrator:latest        aebb2928596c        425MB          118MB   U    
+gtporte/web-admin:latest       5814a40be54d       77.3MB           22MB   U    
+gtporte/web-estudante:latest   3dcb502c7b33       77.2MB         22.2MB   U    
+gtporte/web-motorista:latest   bda4241adc14       77.2MB         22.2MB   U    
