@@ -1,0 +1,16 @@
+== Aplicação ==
+  OK   gateway /healthz
+  OK   auth /health
+  OK   rest responde
+  OK   front admin
+  OK   front estudante
+  OK   front motorista
+  OK   marcadores de config substituídos
+== Login do administrador (GoTrue) ==
+  OK   login admin
+== Observabilidade ==
+  OK   prometheus ready
+  OK   grafana health
+  OK   todos os alvos do Prometheus estão UP
+  OK   métrica de negócio no Prometheus
+  OK   dashboard provisionado
