@@ -21,7 +21,7 @@ ARG REPO_URL
 ARG REPO_REF
 ARG APP_DIR=.
 WORKDIR /src
-ADD --keep-git-dir=false ${REPO_URL}#${REPO_REF} /src
+ADD ${REPO_URL}#${REPO_REF} /src
 WORKDIR /src/${APP_DIR}
 RUN npm ci --no-audit --no-fund
 ENV VITE_SUPABASE_URL=__SUPABASE_URL__ \
