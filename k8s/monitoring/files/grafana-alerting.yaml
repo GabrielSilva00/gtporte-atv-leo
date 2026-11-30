@@ -25,10 +25,13 @@ policies:
     group_interval: 1m
     repeat_interval: 4h
     routes:
+      # todo alerta vai para o webhook...
+      - receiver: gtporte-webhook
+        continue: true
+      # ...e os críticos também por e-mail (exige SMTP configurado no Grafana)
       - receiver: gtporte-email
         object_matchers:
           - ["severity", "=", "critical"]
-        continue: true
 
 groups:
   - orgId: 1

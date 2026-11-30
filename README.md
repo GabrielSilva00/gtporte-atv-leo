@@ -115,6 +115,16 @@ saídas de `docker compose ps` / `kubectl get all`, `kubectl top`, logs do migra
 **O workflow do GitHub Actions faz isso automaticamente** e publica o resultado como artefato
 (*Actions → run → Artifacts → evidencias-compose / evidencias-k8s*), incluindo o alerta disparando.
 
+## Evidências já geradas (pasta `evidencias/`)
+
+Geradas automaticamente pelo CI, em alta resolução (2x):
+
+| Pasta | Conteúdo |
+|---|---|
+| `evidencias/compose/` | `docker compose ps`, imagens, smoke test, dashboard do Grafana, regras de alerta, contact points, targets/alerts do Prometheus, telas dos 3 apps |
+| `evidencias/k8s/` | `kubectl get all` (nós, pods, services, deployments, HPA), `kubectl top`, logs do migrator, mesmos prints do Grafana/Prometheus/apps |
+| `evidencias/compose-alerta/`, `evidencias/k8s-alerta/` | com o `web-estudante` derrubado: alerta **firing** no Grafana e payload recebido pelo webhook |
+
 ## 6) CI/CD (`.github/workflows/ci.yml`)
 
 1. **validate**: arquivos gerados em dia, sintaxe, hadolint, `docker compose config`, `promtool`, kustomize + kubeconform.
