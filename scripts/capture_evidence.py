@@ -28,7 +28,7 @@ def main():
 
     with sync_playwright() as p:
         b = p.chromium.launch()
-        ctx = b.new_context(viewport={"width": 1800, "height": 2900}, locale="pt-BR",
+        ctx = b.new_context(viewport={"width": 1800, "height": 3350}, locale="pt-BR",
                               device_scale_factor=2)  # prints em alta resolução
         pg = ctx.new_page()
 

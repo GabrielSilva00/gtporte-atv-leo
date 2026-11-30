@@ -11,6 +11,16 @@ check() { # nome, comando...
   if "$@" >/dev/null 2>&1; then echo "  OK   $name"; else echo "  FALHA $name"; fail=1; fi
 }
 
+# Repete por até ~2 min (o Prometheus precisa fazer o primeiro scrape depois do deploy)
+check_retry() {
+  local name="$1"; shift
+  for _ in $(seq 1 12); do
+    if "$@" >/dev/null 2>&1; then echo "  OK   $name"; return; fi
+    sleep 10
+  done
+  echo "  FALHA $name"; fail=1
+}
+
 echo "== Aplicação =="
 check "gateway /healthz"        curl -fsS "$API/healthz"
 check "auth /health"            curl -fsS "$API/auth/v1/health" -H "apikey: $ANON_KEY"
@@ -28,13 +38,15 @@ check "login admin" bash -c "curl -fsS -X POST '$API/auth/v1/token?grant_type=pa
 echo "== Observabilidade =="
 check "prometheus ready"        curl -fsS http://localhost:9090/-/ready
 check "grafana health"          curl -fsS http://localhost:3000/api/health
-# alvos de scrape: nenhum 'down'
+# alvos de scrape: nenhum 'down' (aguarda até ~2 min)
+sleep_ok=0; for _ in $(seq 1 12); do
 down=$(curl -fsS http://localhost:9090/api/v1/targets 2>/dev/null | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['data']['activeTargets']
 print(sum(1 for t in d if t['health']!='up'))" 2>/dev/null || echo 99)
+[[ "$down" == "0" ]] && break; sleep 10; done
 if [[ "$down" == "0" ]]; then echo "  OK   todos os alvos do Prometheus estão UP"; else echo "  FALHA $down alvo(s) do Prometheus DOWN"; fail=1; fi
-check "métrica de negócio no Prometheus" bash -c "curl -fsS 'http://localhost:9090/api/v1/query?query=gtporte_estudantes_ativos' | grep -q '\"result\":\[{'"
+check_retry "métrica de negócio no Prometheus" bash -c "curl -fsS 'http://localhost:9090/api/v1/query?query=gtporte_estudantes_ativos' | grep -q '\"result\":\[{'"
 check "dashboard provisionado" bash -c "curl -fsS -u admin:$GRAFANA_ADMIN_PASSWORD 'http://localhost:3000/api/search?query=GTPORTE' | grep -q dashboard"
 
 exit $fail

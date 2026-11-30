@@ -238,7 +238,7 @@ services:
 
   cadvisor:
     <<: *restart
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:latest   # v0.49 não lê containers com o containerd snapshotter (Docker 29+)
     privileged: true
     command:
       - --docker_only=true

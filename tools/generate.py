@@ -141,7 +141,7 @@ def build(name):
     b.stat("Conexões no banco", "sum(pg_stat_activity_count)", 12,
            thresholds=[{"color": "green", "value": None}, {"color": "orange", "value": 60}, {"color": "red", "value": 90}])
     b.stat("Estudantes ativos", "sum(gtporte_estudantes_ativos)", 16)
-    b.stat("Alocações em fila", 'sum(gtporte_alocacoes_ativas{situacao="fila_espera"})', 20,
+    b.stat("Alocações em fila", 'sum(gtporte_alocacoes_ativas{situacao="fila_espera"}) or vector(0)', 20,
            thresholds=[{"color": "green", "value": None}, {"color": "orange", "value": 20}, {"color": "red", "value": 50}])
     b.next(4)
 
