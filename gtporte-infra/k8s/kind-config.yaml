@@ -1,0 +1,16 @@
+# Cluster local de 3 nós (1 control-plane + 2 workers) para demonstração.
+# As portas dos NodePorts são expostas no host (os mesmos endereços do Docker Compose).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: gtporte
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - { containerPort: 30080, hostPort: 8080, protocol: TCP }   # admin
+      - { containerPort: 30082, hostPort: 8082, protocol: TCP }   # estudante
+      - { containerPort: 30083, hostPort: 8083, protocol: TCP }   # motorista
+      - { containerPort: 30800, hostPort: 8000, protocol: TCP }   # gateway Supabase
+      - { containerPort: 30300, hostPort: 3000, protocol: TCP }   # Grafana
+      - { containerPort: 30900, hostPort: 9090, protocol: TCP }   # Prometheus
+  - role: worker
+  - role: worker

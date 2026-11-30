@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/rules.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs: [{ targets: ["localhost:9090"] }]
+
+  # Métricas dos containers (CPU, memória, rede, reinícios)
+  - job_name: cadvisor
+    static_configs: [{ targets: ["cadvisor:8080"] }]
+
+  # Métricas do host
+  - job_name: node
+    static_configs: [{ targets: ["node-exporter:9100"] }]
+
+  # Banco
+  - job_name: postgres
+    static_configs: [{ targets: ["exporter-postgres:9187"] }]
+
+  # Instrumentação do projeto: métricas de negócio + probes dos componentes
+  - job_name: gtporte
+    static_configs: [{ targets: ["exporter-gtporte:9200"] }]
+
+  # nginx dos front-ends e do gateway
+  - job_name: nginx
+    static_configs:
+      - targets: ["exporter-nginx-admin:9113"]
+        labels: { app: web-admin }
+      - targets: ["exporter-nginx-estudante:9113"]
+        labels: { app: web-estudante }
+      - targets: ["exporter-nginx-motorista:9113"]
+        labels: { app: web-motorista }
+      - targets: ["exporter-nginx-gateway:9113"]
+        labels: { app: gateway }
+
+  - job_name: grafana
+    static_configs: [{ targets: ["grafana:3000"] }]

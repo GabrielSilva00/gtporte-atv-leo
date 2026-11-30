@@ -1,0 +1,25 @@
+# Job de provisionamento: migrations + papel de monitoramento + 1º admin.
+# É idempotente: pode ser re-executado (kubectl delete job migrator && kubectl apply -k k8s).
+apiVersion: batch/v1
+kind: Job
+metadata: { name: migrator, labels: { app: migrator, app.kubernetes.io/part-of: gtporte } }
+spec:
+  backoffLimit: 10
+  template:
+    metadata: { labels: { app: migrator } }
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrator
+          image: gtporte/migrator:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: PGHOST, value: db }
+            - { name: PGUSER, value: supabase_admin }
+            - { name: AUTH_URL, value: "http://auth:9999" }
+            - { name: PGPASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: POSTGRES_PASSWORD } } }
+            - { name: SERVICE_ROLE_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: SERVICE_ROLE_KEY } } }
+            - { name: ADMIN_EMAIL, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ADMIN_EMAIL } } }
+            - { name: ADMIN_LOGIN, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ADMIN_LOGIN } } }
+            - { name: ADMIN_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ADMIN_PASSWORD } } }
+            - { name: MONITOR_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: MONITOR_PASSWORD } } }

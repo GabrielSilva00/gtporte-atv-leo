@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+resources:
+  - prometheus.yaml
+  - kube-state-metrics.yaml
+  - node-exporter.yaml
+  - grafana.yaml
+  - alert-sink.yaml
+
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=files/prometheus.yml
+      - rules.yml=files/rules.yml
+  - name: grafana-datasources
+    files:
+      - prometheus.yaml=files/grafana-datasource.yaml
+  - name: grafana-dashboard-provider
+    files:
+      - gtporte.yaml=files/grafana-dashboard-provider.yaml
+  - name: grafana-alerting
+    files:
+      - gtporte.yaml=files/grafana-alerting.yaml
+  - name: grafana-dashboards
+    files:
+      - gtporte-k8s.json=files/gtporte-k8s.json
+
+secretGenerator:
+  - name: grafana-secrets
+    envs:
+      - secrets.env

@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata: { name: gateway, labels: { app: gateway } }
+spec:
+  type: NodePort
+  selector: { app: gateway }
+  ports: [{ name: http, port: 8000, targetPort: 8000, nodePort: 30800 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gateway, labels: { app: gateway, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata:
+      labels: { app: gateway }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9113"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports: [{ name: http, containerPort: 8000 }, { name: stub, containerPort: 8081 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+          volumeMounts:
+            - { name: conf, mountPath: /etc/nginx/nginx.conf, subPath: nginx.conf, readOnly: true }
+        - name: nginx-exporter
+          image: nginx/nginx-prometheus-exporter:1.3.0
+          args: ["--nginx.scrape-uri=http://127.0.0.1:8081/stub_status"]
+          ports: [{ name: metrics, containerPort: 9113 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+      volumes:
+        - name: conf
+          configMap: { name: gateway-conf }

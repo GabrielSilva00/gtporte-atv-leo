@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# kubectl apply -k k8s   (requer scripts/gen-secrets.sh e python3 tools/generate.py antes)
+resources:
+  - namespaces.yaml
+  - app
+  - monitoring

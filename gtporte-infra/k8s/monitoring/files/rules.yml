@@ -1,0 +1,41 @@
+# Regras avaliadas pelo Prometheus (aba Alerts). O envio de notificações é feito
+# pelo Grafana (provisioning/alerting); aqui ficam as regras de apoio e gravação.
+groups:
+  - name: gtporte.availability
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "Alvo de scrape {{ $labels.job }}/{{ $labels.instance }} fora do ar"
+      - alert: GtporteComponentDown
+        expr: gtporte_probe_success == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "Componente {{ $labels.target }} não responde"
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "PostgreSQL indisponível"
+  - name: gtporte.capacity
+    rules:
+      - alert: PostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) > 80
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Mais de 80 conexões abertas no PostgreSQL"
+      - alert: AllocationQueueHigh
+        expr: sum(gtporte_alocacoes_ativas{situacao="fila_espera"}) > 50
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Fila de espera de alocação acima de 50 estudantes"
+  - name: gtporte.recording
+    rules:
+      - record: gtporte:probe_availability:ratio
+        expr: sum(gtporte_probe_success) / count(gtporte_probe_success)

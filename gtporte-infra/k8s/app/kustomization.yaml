@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gtporte
+resources:
+  - database.yaml
+  - supabase.yaml
+  - gateway.yaml
+  - web.yaml
+  - exporters.yaml
+  - migrator.yaml
+
+configMapGenerator:
+  - name: gtporte-config
+    literals:
+      # Endereços vistos pelo NAVEGADOR (kind mapeia estas portas no host; ver kind-config.yaml)
+      - SUPABASE_URL=http://localhost:8000
+      - URL_APP_ESTUDANTE=http://localhost:8082
+      - URL_APP_MOTORISTA=http://localhost:8083
+      - SITE_URL=http://localhost:8080
+  - name: gateway-conf
+    files:
+      - nginx.conf=files/gateway-nginx.conf
+  - name: db-init
+    files:
+      - files/99-roles.sql
+      - files/99-jwt.sql
+
+secretGenerator:
+  - name: gtporte-secrets
+    envs:
+      - secrets.env

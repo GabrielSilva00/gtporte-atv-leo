@@ -1,0 +1,62 @@
+# Instrumentação: exporter do GTPORTE (negócio + probes) e postgres-exporter
+apiVersion: v1
+kind: Service
+metadata: { name: exporter-gtporte, labels: { app: exporter-gtporte } }
+spec:
+  selector: { app: exporter-gtporte }
+  ports: [{ name: metrics, port: 9200, targetPort: 9200 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: exporter-gtporte, labels: { app: exporter-gtporte, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: exporter-gtporte } }
+  template:
+    metadata:
+      labels: { app: exporter-gtporte }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9200", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: exporter
+          image: gtporte/exporter:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: metrics, containerPort: 9200 }]
+          env:
+            - { name: MONITOR_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: MONITOR_PASSWORD } } }
+            - { name: DATABASE_URL, value: "postgresql://gtporte_monitor:$(MONITOR_PASSWORD)@db:5432/postgres" }
+            - name: PROBE_TARGETS
+              value: >-
+                web-admin=http://web-admin:8080/healthz,
+                web-estudante=http://web-estudante:8080/healthz,
+                web-motorista=http://web-motorista:8080/healthz,
+                gateway=http://gateway:8000/healthz,
+                auth=http://auth:9999/health,
+                rest=http://rest:3000/,
+                storage=http://storage:5000/status
+          readinessProbe: { httpGet: { path: /metrics, port: 9200 }, initialDelaySeconds: 5, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 25m, memory: 48Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: exporter-postgres, labels: { app: exporter-postgres, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: exporter-postgres } }
+  template:
+    metadata:
+      labels: { app: exporter-postgres }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9187", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: exporter
+          image: prometheuscommunity/postgres-exporter:v0.16.0
+          ports: [{ name: metrics, containerPort: 9187 }]
+          env:
+            - { name: MONITOR_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: MONITOR_PASSWORD } } }
+            - { name: DATA_SOURCE_NAME, value: "postgresql://gtporte_monitor:$(MONITOR_PASSWORD)@db:5432/postgres?sslmode=disable" }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 96Mi }

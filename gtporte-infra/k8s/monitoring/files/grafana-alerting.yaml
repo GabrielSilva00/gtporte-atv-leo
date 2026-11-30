@@ -1,0 +1,227 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: gtporte-webhook
+    receivers:
+      - uid: gtp-webhook
+        type: webhook
+        settings:
+          url: ${ALERT_WEBHOOK_URL}
+          httpMethod: POST
+  - orgId: 1
+    name: gtporte-email
+    receivers:
+      - uid: gtp-email
+        type: email
+        settings:
+          addresses: ${ALERT_EMAIL}
+
+policies:
+  - orgId: 1
+    receiver: gtporte-webhook
+    group_by: ["alertname", "target"]
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 4h
+    routes:
+      - receiver: gtporte-email
+        object_matchers:
+          - ["severity", "=", "critical"]
+        continue: true
+
+groups:
+  - orgId: 1
+    name: gtporte
+    folder: GTPORTE
+    interval: 1m
+    rules:
+      - uid: gtp-component-down
+        title: "Componente GTPORTE fora do ar"
+        condition: C
+        for: 2m
+        noDataState: Alerting
+        execErrState: Error
+        annotations:
+          summary: "O componente {{ $labels.target }} não responde ao probe há mais de 2 minutos"
+        labels:
+          severity: critical
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'gtporte_probe_success', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+      - uid: gtp-postgres-down
+        title: "PostgreSQL indisponível"
+        condition: C
+        for: 1m
+        noDataState: Alerting
+        execErrState: Error
+        annotations:
+          summary: "O exporter não consegue consultar o PostgreSQL"
+        labels:
+          severity: critical
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'pg_up', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: lt, params: [1]}
+      - uid: gtp-slow-probe
+        title: "Latência alta em componente"
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "{{ $labels.target }} está levando mais de 1s para responder"
+        labels:
+          severity: warning
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'gtporte_probe_duration_seconds', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: gt, params: [1]}
+      - uid: gtp-cpu-high
+        title: "CPU alta em container"
+        condition: C
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Container usando mais de 80% de um núcleo por 10 minutos"
+        labels:
+          severity: warning
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'max by (pod) (rate(container_cpu_usage_seconds_total{namespace="gtporte",container!="",container!="POD"}[5m]))', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: gt, params: [0.8]}
+      - uid: gtp-restarts
+        title: "Container reiniciando"
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Mais de 2 reinícios nos últimos 15 minutos"
+        labels:
+          severity: critical
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'max by (pod) (increase(kube_pod_container_status_restarts_total{namespace="gtporte"}[15m]))', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: gt, params: [2]}
+      - uid: gtp-queue-high
+        title: "Fila de espera de alocação alta"
+        condition: C
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Mais de 50 estudantes na fila de espera: falta vaga nas rotas"
+        labels:
+          severity: warning
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'sum(gtporte_alocacoes_ativas{situacao="fila_espera"})', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: gt, params: [50]}
+      - uid: gtp-docs-pending
+        title: "Documentos pendentes acumulando"
+        condition: C
+        for: 1h
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Mais de 200 documentos aguardando análise da secretaria"
+        labels:
+          severity: warning
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'sum(gtporte_documentos{status="pendente"})', instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: {type: __expr__, uid: __expr__}
+              conditions:
+                - evaluator: {type: gt, params: [200]}

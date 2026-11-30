@@ -1,0 +1,133 @@
+# Três front-ends (admin, estudante, motorista): mesma estrutura, imagens diferentes.
+# Cada pod leva um sidecar nginx-prometheus-exporter (porta 9113).
+apiVersion: v1
+kind: Service
+metadata: { name: web-admin, labels: { app: web-admin } }
+spec:
+  type: NodePort
+  selector: { app: web-admin }
+  ports: [{ name: http, port: 8080, targetPort: 8080, nodePort: 30080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web-admin, labels: { app: web-admin, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: web-admin } }
+  template:
+    metadata:
+      labels: { app: web-admin }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9113", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: web
+          image: gtporte/web-admin:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8080 }, { name: stub, containerPort: 8081 }]
+          envFrom: [{ configMapRef: { name: gtporte-config } }]
+          env:
+            - { name: SUPABASE_ANON_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ANON_KEY } } }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 3, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+        - name: nginx-exporter
+          image: nginx/nginx-prometheus-exporter:1.3.0
+          args: ["--nginx.scrape-uri=http://127.0.0.1:8081/stub_status"]
+          ports: [{ name: metrics, containerPort: 9113 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web-estudante, labels: { app: web-estudante } }
+spec:
+  type: NodePort
+  selector: { app: web-estudante }
+  ports: [{ name: http, port: 8080, targetPort: 8080, nodePort: 30082 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web-estudante, labels: { app: web-estudante, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: web-estudante } }
+  template:
+    metadata:
+      labels: { app: web-estudante }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9113", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: web
+          image: gtporte/web-estudante:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8080 }, { name: stub, containerPort: 8081 }]
+          envFrom: [{ configMapRef: { name: gtporte-config } }]
+          env:
+            - { name: SUPABASE_ANON_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ANON_KEY } } }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 3, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+        - name: nginx-exporter
+          image: nginx/nginx-prometheus-exporter:1.3.0
+          args: ["--nginx.scrape-uri=http://127.0.0.1:8081/stub_status"]
+          ports: [{ name: metrics, containerPort: 9113 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web-motorista, labels: { app: web-motorista } }
+spec:
+  type: NodePort
+  selector: { app: web-motorista }
+  ports: [{ name: http, port: 8080, targetPort: 8080, nodePort: 30083 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web-motorista, labels: { app: web-motorista, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: web-motorista } }
+  template:
+    metadata:
+      labels: { app: web-motorista }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9113", prometheus.io/path: /metrics }
+    spec:
+      containers:
+        - name: web
+          image: gtporte/web-motorista:latest
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8080 }, { name: stub, containerPort: 8081 }]
+          envFrom: [{ configMapRef: { name: gtporte-config } }]
+          env:
+            - { name: SUPABASE_ANON_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ANON_KEY } } }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 3, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { cpu: 300m, memory: 128Mi }
+        - name: nginx-exporter
+          image: nginx/nginx-prometheus-exporter:1.3.0
+          args: ["--nginx.scrape-uri=http://127.0.0.1:8081/stub_status"]
+          ports: [{ name: metrics, containerPort: 9113 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+---
+# Escala os front-ends conforme CPU (requer metrics-server; em kind: scripts/kind-up.sh instala)
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: web-admin }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web-admin }
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }

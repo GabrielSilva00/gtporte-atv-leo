@@ -1,0 +1,154 @@
+# GoTrue (auth), PostgREST (rest) e Storage — a "API" do Supabase self-hosted
+apiVersion: v1
+kind: Service
+metadata: { name: auth, labels: { app: auth } }
+spec:
+  selector: { app: auth }
+  ports: [{ name: http, port: 9999, targetPort: 9999 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: auth, labels: { app: auth, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: auth } }
+  template:
+    metadata: { labels: { app: auth } }
+    spec:
+      initContainers:
+        - name: wait-db
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z db 5432; do echo aguardando db; sleep 2; done"]
+      containers:
+        - name: gotrue
+          image: supabase/gotrue:v2.174.0
+          ports: [{ name: http, containerPort: 9999 }]
+          env:
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: POSTGRES_PASSWORD } } }
+            - { name: GOTRUE_JWT_SECRET, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: JWT_SECRET } } }
+            - { name: API_EXTERNAL_URL, valueFrom: { configMapKeyRef: { name: gtporte-config, key: SUPABASE_URL } } }
+            - { name: GOTRUE_SITE_URL, valueFrom: { configMapKeyRef: { name: gtporte-config, key: SITE_URL } } }
+            - { name: GOTRUE_DB_DATABASE_URL, value: "postgres://supabase_auth_admin:$(POSTGRES_PASSWORD)@db:5432/postgres" }
+            - { name: GOTRUE_API_HOST, value: 0.0.0.0 }
+            - { name: GOTRUE_API_PORT, value: "9999" }
+            - { name: GOTRUE_DB_DRIVER, value: postgres }
+            - { name: GOTRUE_URI_ALLOW_LIST, value: "*" }
+            - { name: GOTRUE_DISABLE_SIGNUP, value: "false" }
+            - { name: GOTRUE_JWT_ADMIN_ROLES, value: service_role }
+            - { name: GOTRUE_JWT_AUD, value: authenticated }
+            - { name: GOTRUE_JWT_DEFAULT_GROUP_NAME, value: authenticated }
+            - { name: GOTRUE_JWT_EXP, value: "3600" }
+            - { name: GOTRUE_EXTERNAL_EMAIL_ENABLED, value: "true" }
+            - { name: GOTRUE_MAILER_AUTOCONFIRM, value: "true" }
+            - { name: GOTRUE_EXTERNAL_PHONE_ENABLED, value: "false" }
+          readinessProbe:
+            httpGet: { path: /health, port: 9999 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 9999 }
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: rest, labels: { app: rest } }
+spec:
+  selector: { app: rest }
+  ports: [{ name: http, port: 3000, targetPort: 3000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: rest, labels: { app: rest, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: rest } }
+  template:
+    metadata: { labels: { app: rest } }
+    spec:
+      initContainers:
+        - name: wait-db
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z db 5432; do echo aguardando db; sleep 2; done"]
+      containers:
+        - name: postgrest
+          image: postgrest/postgrest:v12.2.12
+          ports: [{ name: http, containerPort: 3000 }, { name: admin, containerPort: 3001 }]
+          env:
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: POSTGRES_PASSWORD } } }
+            - { name: PGRST_JWT_SECRET, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: JWT_SECRET } } }
+            - { name: PGRST_APP_SETTINGS_JWT_SECRET, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: JWT_SECRET } } }
+            - { name: PGRST_DB_URI, value: "postgres://authenticator:$(POSTGRES_PASSWORD)@db:5432/postgres" }
+            - { name: PGRST_DB_SCHEMAS, value: "public,storage,graphql_public" }
+            - { name: PGRST_DB_ANON_ROLE, value: anon }
+            - { name: PGRST_DB_USE_LEGACY_GUCS, value: "false" }
+            - { name: PGRST_APP_SETTINGS_JWT_EXP, value: "3600" }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: storage-data }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 5Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: storage, labels: { app: storage } }
+spec:
+  selector: { app: storage }
+  ports: [{ name: http, port: 5000, targetPort: 5000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: storage, labels: { app: storage, app.kubernetes.io/part-of: gtporte } }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }   # volume ReadWriteOnce
+  selector: { matchLabels: { app: storage } }
+  template:
+    metadata: { labels: { app: storage } }
+    spec:
+      initContainers:
+        - name: wait-db
+          image: busybox:1.36
+          command: ["sh", "-c", "until nc -z db 5432; do echo aguardando db; sleep 2; done"]
+      containers:
+        - name: storage
+          image: supabase/storage-api:v1.25.7
+          ports: [{ name: http, containerPort: 5000 }]
+          env:
+            - { name: POSTGRES_PASSWORD, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: POSTGRES_PASSWORD } } }
+            - { name: ANON_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: ANON_KEY } } }
+            - { name: SERVICE_KEY, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: SERVICE_ROLE_KEY } } }
+            - { name: PGRST_JWT_SECRET, valueFrom: { secretKeyRef: { name: gtporte-secrets, key: JWT_SECRET } } }
+            - { name: DATABASE_URL, value: "postgres://supabase_storage_admin:$(POSTGRES_PASSWORD)@db:5432/postgres" }
+            - { name: POSTGREST_URL, value: "http://rest:3000" }
+            - { name: FILE_SIZE_LIMIT, value: "52428800" }
+            - { name: STORAGE_BACKEND, value: file }
+            - { name: FILE_STORAGE_BACKEND_PATH, value: /var/lib/storage }
+            - { name: TENANT_ID, value: gtporte }
+            - { name: REGION, value: local }
+            - { name: GLOBAL_S3_BUCKET, value: gtporte }
+            - { name: ENABLE_IMAGE_TRANSFORMATION, value: "false" }
+          readinessProbe:
+            httpGet: { path: /status, port: 5000 }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /status, port: 5000 }
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/storage }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: storage-data }
