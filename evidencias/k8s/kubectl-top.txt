@@ -1,0 +1,41 @@
+NAME                    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gtporte-control-plane   108m         5%       730Mi           9%          
+gtporte-worker          70m          3%       1062Mi          13%         
+gtporte-worker2         41m          2%       780Mi           9%          
+NAMESPACE            NAME                                            CPU(cores)   MEMORY(bytes)   
+gtporte              auth-7b48bff94b-sbg2h                           5m           8Mi             
+gtporte              db-0                                            18m          114Mi           
+gtporte              exporter-gtporte-7d5b89468b-v8vpf               3m           30Mi            
+gtporte              exporter-postgres-9bcdbdf7b-wtn9v               2m           9Mi             
+gtporte              gateway-8494cbbbf8-2447h                        1m           8Mi             
+gtporte              gateway-8494cbbbf8-dj9pl                        1m           8Mi             
+gtporte              rest-646c6ccb87-cjr2l                           3m           14Mi            
+gtporte              rest-646c6ccb87-d9md6                           1m           15Mi            
+gtporte              storage-d5bf7c6d-jx2p9                          7m           80Mi            
+gtporte              web-admin-6bb6b4659f-bzlmw                      1m           11Mi            
+gtporte              web-admin-6bb6b4659f-mhb9h                      1m           12Mi            
+gtporte              web-estudante-7896f69fcf-c5jmh                  1m           8Mi             
+gtporte              web-estudante-7896f69fcf-gkdr2                  1m           8Mi             
+gtporte              web-motorista-5cc4bbdf7-dqklf                   1m           8Mi             
+gtporte              web-motorista-5cc4bbdf7-t497v                   1m           8Mi             
+kube-system          coredns-7d764666f9-j42mk                        2m           12Mi            
+kube-system          coredns-7d764666f9-t6kft                        2m           12Mi            
+kube-system          etcd-gtporte-control-plane                      18m          37Mi            
+kube-system          kindnet-7rrvj                                   2m           14Mi            
+kube-system          kindnet-lm48j                                   1m           14Mi            
+kube-system          kindnet-vt5zl                                   1m           14Mi            
+kube-system          kube-apiserver-gtporte-control-plane            32m          242Mi           
+kube-system          kube-controller-manager-gtporte-control-plane   16m          72Mi            
+kube-system          kube-proxy-88t9m                                1m           15Mi            
+kube-system          kube-proxy-hj7ww                                1m           16Mi            
+kube-system          kube-proxy-kzvjq                                1m           15Mi            
+kube-system          kube-scheduler-gtporte-control-plane            5m           29Mi            
+kube-system          metrics-server-6bc8dd9894-49fv2                 3m           25Mi            
+local-path-storage   local-path-provisioner-67b8995b4b-8qqwj         1m           10Mi            
+monitoring           alert-sink-76d7594b5f-ddngd                     0m           21Mi            
+monitoring           grafana-6cb95f47c-dqnkz                         2m           98Mi            
+monitoring           kube-state-metrics-56fc8fb956-rmxdl             2m           16Mi            
+monitoring           node-exporter-b2hf8                             3m           9Mi             
+monitoring           node-exporter-bjwjr                             2m           9Mi             
+monitoring           node-exporter-gzzlx                             3m           9Mi             
+monitoring           prometheus-5bcb79fbb-4bnhq                      6m           80Mi            
