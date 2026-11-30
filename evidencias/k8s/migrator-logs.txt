@@ -7,7 +7,7 @@ psql:/migrations/0024_conversas.sql:144: NOTICE:  policy "conversa_staff" for re
 psql:/migrations/0024_conversas.sql:148: NOTICE:  policy "conversa_msg_select" for relation "public.conversa_mensagem" does not exist, skipping
 psql:/migrations/0024_conversas.sql:152: NOTICE:  policy "conversa_msg_insert" for relation "public.conversa_mensagem" does not exist, skipping
 [migrator] aplicando: 0025_conversas_nomes_e_exemplo.sql
-psql:/migrations/0025_conversas_nomes_e_exemplo.sql:144: NOTICE:  Rota 123aad12-61df-44a5-9ecc-49197bfd4cb1 em andamento, com 4 paradas e posicao de GPS.
+psql:/migrations/0025_conversas_nomes_e_exemplo.sql:144: NOTICE:  Rota dff6be89-4629-400d-b004-26eed3f5783d em andamento, com 4 paradas e posicao de GPS.
 [migrator] aplicando: 0026_remove_sobrecargas.sql
         funcao         | versoes |                                            assinaturas                                            
 -----------------------+---------+---------------------------------------------------------------------------------------------------

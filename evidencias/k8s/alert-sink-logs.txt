@@ -2,7 +2,7 @@
     ],
     "xhr": false,
     "os": {
-        "hostname": "alert-sink-76d7594b5f-vgjr8"
+        "hostname": "alert-sink-76d7594b5f-2tdrc"
     },
     "connection": {},
     "json": {
@@ -14,25 +14,25 @@
                 "labels": {
                     "alertname": "Container reiniciando",
                     "grafana_folder": "GTPORTE",
-                    "pod": "migrator-9grlt",
+                    "pod": "migrator-nlrcq",
                     "severity": "critical"
                 },
                 "annotations": {
                     "summary": "Mais de 2 reinícios nos últimos 15 minutos"
                 },
-                "startsAt": "2026-11-30T20:43:00Z",
+                "startsAt": "2026-11-30T20:43:10Z",
                 "endsAt": "0001-01-01T00:00:00Z",
                 "generatorURL": "http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1",
-                "fingerprint": "4f9a8ba5aeb6fefd",
-                "silenceURL": "http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-9grlt&matcher=severity%3Dcritical&orgId=1",
+                "fingerprint": "f848d644e57a4d8b",
+                "silenceURL": "http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-nlrcq&matcher=severity%3Dcritical&orgId=1",
                 "dashboardURL": "",
                 "panelURL": "",
                 "values": {
-                    "A": 3.188766666666666,
-                    "B": 3.188766666666666,
+                    "A": 2.2153333333333336,
+                    "B": 2.2153333333333336,
                     "C": 1
                 },
-                "valueString": "[ var='A' labels={pod=migrator-9grlt} value=3.188766666666666 ], [ var='B' labels={pod=migrator-9grlt} value=3.188766666666666 ], [ var='C' labels={pod=migrator-9grlt} value=1 ]"
+                "valueString": "[ var='A' labels={pod=migrator-nlrcq} value=2.2153333333333336 ], [ var='B' labels={pod=migrator-nlrcq} value=2.2153333333333336 ], [ var='C' labels={pod=migrator-nlrcq} value=1 ]"
             }
         ],
         "groupLabels": {
@@ -41,7 +41,7 @@
         "commonLabels": {
             "alertname": "Container reiniciando",
             "grafana_folder": "GTPORTE",
-            "pod": "migrator-9grlt",
+            "pod": "migrator-nlrcq",
             "severity": "critical"
         },
         "commonAnnotations": {
@@ -52,9 +52,9 @@
         "groupKey": "{}/{}:{alertname=\"Container reiniciando\"}",
         "truncatedAlerts": 0,
         "orgId": 1,
-        "title": "[FIRING:1] Container reiniciando (GTPORTE migrator-9grlt critical)",
+        "title": "[FIRING:1] Container reiniciando (GTPORTE migrator-nlrcq critical)",
         "state": "alerting",
-        "message": "**Firing**\n\nValue: A=3.188766666666666, B=3.188766666666666, C=1\nLabels:\n - alertname = Container reiniciando\n - grafana_folder = GTPORTE\n - pod = migrator-9grlt\n - severity = critical\nAnnotations:\n - summary = Mais de 2 reinícios nos últimos 15 minutos\nSource: http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-9grlt&matcher=severity%3Dcritical&orgId=1\n"
+        "message": "**Firing**\n\nValue: A=2.2153333333333336, B=2.2153333333333336, C=1\nLabels:\n - alertname = Container reiniciando\n - grafana_folder = GTPORTE\n - pod = migrator-nlrcq\n - severity = critical\nAnnotations:\n - summary = Mais de 2 reinícios nos últimos 15 minutos\nSource: http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-nlrcq&matcher=severity%3Dcritical&orgId=1\n"
     }
 }
-::ffff:10.244.1.14 - - [30/Nov/2026:20:43:17 +0000] "POST / HTTP/1.1" 200 5194 "-" "Grafana"
+::ffff:10.244.1.14 - - [30/Nov/2026:20:43:24 +0000] "POST / HTTP/1.1" 200 5206 "-" "Grafana"
