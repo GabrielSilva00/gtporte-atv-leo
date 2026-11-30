@@ -5,19 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          docker run -d --name web --label com.docker.compose.service=web nginx:alpine >/dev/null
-          i=0
-          for img in ghcr.io/google/cadvisor:latest ghcr.io/google/cadvisor:v0.55.1 ghcr.io/google/cadvisor:v0.54.1 gcr.io/cadvisor/cadvisor:latest; do
-            for extra in "" "-v /var/lib/containerd:/var/lib/containerd:ro -v /run/containerd:/run/containerd:ro"; do
-              i=$((i+1))
-              echo "=== [$i] $img extra='$extra'"
-              docker rm -f cad >/dev/null 2>&1
-              docker run -d --name cad --privileged -p 9${i}00:8080 $extra \
-                -v /:/rootfs:ro -v /var/run:/var/run:ro -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro -v /dev/disk/:/dev/disk:ro \
-                $img --docker_only=true --store_container_labels=false --whitelisted_container_labels=com.docker.compose.service >/dev/null 2>&1 || { echo "pull/run falhou"; continue; }
-              sleep 20
-              echo "versão: $(docker logs cad 2>&1 | grep -m1 -oE 'cAdvisor version [^ ]*')"
-              echo "erros layer: $(docker logs cad 2>&1 | grep -c 'read-write layer')"
-              curl -s localhost:9${i}00/metrics | grep -E '^container_cpu_usage_seconds_total.*compose' | head -2
-            done
-          done
+          docker run --rm --entrypoint /usr/bin/cadvisor gcr.io/cadvisor/cadvisor:latest --version 2>&1 | head -3
+          docker image inspect gcr.io/cadvisor/cadvisor:latest -f '{{index .RepoDigests 0}}'
+          for t in v0.53.0 v0.54.0 v0.54.1 v0.55.0 v0.55.1 v0.56.0 v0.56.1 v0.56.2; do docker manifest inspect gcr.io/cadvisor/cadvisor:$t >/dev/null 2>&1 && echo "existe gcr $t"; done
