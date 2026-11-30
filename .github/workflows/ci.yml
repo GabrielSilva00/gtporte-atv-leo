@@ -1,0 +1,164 @@
+name: Provisionamento (CI/CD)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  REPO_URL: https://github.com/GabrielSilva00/gtporte.git
+  REPO_REF: main
+
+jobs:
+  # ---------------------------------------------------------------- validação
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Arquivos gerados estão em dia
+        run: |
+          python3 tools/generate.py
+          git diff --exit-code
+
+      - name: Sintaxe (python e shell)
+        run: |
+          python3 -m py_compile docker/exporter/exporter.py scripts/capture_evidence.py tools/generate.py
+          for f in scripts/*.sh docker/migrator/migrate.sh docker/web/40-runtime-config.sh; do bash -n "$f"; done
+
+      - name: Dockerfiles (hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: docker/web/Dockerfile
+          failure-threshold: error
+
+      - name: Docker Compose válido
+        run: |
+          ./scripts/gen-secrets.sh
+          docker compose config -q
+
+      - name: Prometheus (promtool)
+        run: |
+          docker run --rm --entrypoint promtool -v "$PWD/compose/monitoring/prometheus:/p:ro" \
+            prom/prometheus:v2.55.1 check config /p/prometheus.yml
+          docker run --rm --entrypoint promtool -v "$PWD/k8s/monitoring/files:/p:ro" \
+            prom/prometheus:v2.55.1 check rules /p/rules.yml
+
+      - name: Manifests Kubernetes (kustomize + kubeconform)
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          kubectl kustomize k8s | ./kubeconform -strict -summary -ignore-missing-schemas
+
+  # ------------------------------------------------------- imagens no GHCR
+  publish-images:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    strategy:
+      matrix:
+        include:
+          - { name: web-admin,     file: docker/web/Dockerfile,      app: "." }
+          - { name: web-estudante, file: docker/web/Dockerfile,      app: estudante-app }
+          - { name: web-motorista, file: docker/web/Dockerfile,      app: motorista-app }
+          - { name: migrator,      file: docker/migrator/Dockerfile, app: "" }
+          - { name: exporter,      file: docker/exporter/Dockerfile, app: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          push: true
+          build-args: |
+            REPO_URL=${{ env.REPO_URL }}
+            REPO_REF=${{ env.REPO_REF }}
+            APP_DIR=${{ matrix.app }}
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/gtporte-${{ matrix.name }}:latest
+            ghcr.io/${{ github.repository_owner }}/gtporte-${{ matrix.name }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  # ------------------------------------------- E2E Docker Compose + prints
+  e2e-compose:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/gen-secrets.sh
+      - name: Sobe a stack
+        run: docker compose up -d --build
+      - name: Aguarda provisionamento (migrations + admin)
+        run: |
+          for i in $(seq 1 90); do
+            st=$(docker inspect -f '{{.State.Status}}/{{.State.ExitCode}}' "$(docker compose ps -aq migrator)" 2>/dev/null || true)
+            [ "$st" = "exited/0" ] && break
+            sleep 5
+          done
+          docker compose ps -a
+          [ "$st" = "exited/0" ] || { docker compose logs migrator auth storage; exit 1; }
+      - name: Smoke test
+        run: sleep 40 && ./scripts/smoke-test.sh
+      - name: Evidências (prints e logs)
+        run: |
+          pip install playwright && playwright install --with-deps chromium
+          set -a; source .env; set +a
+          ./scripts/evidence.sh compose
+      - name: Demonstra alerta (derruba o web-estudante)
+        run: |
+          set -a; source .env; set +a
+          ./scripts/demo-alert.sh compose stop
+          sleep 270
+          python3 scripts/capture_evidence.py --env compose --out evidencias/compose-alerta --wait 5
+          docker compose logs --no-color alert-sink > evidencias/compose-alerta/alert-sink-webhook.txt
+          ./scripts/demo-alert.sh compose start
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evidencias-compose, path: evidencias/ }
+      - if: failure()
+        run: docker compose logs --no-color --tail=200
+
+  # ------------------------------------------- E2E Kubernetes (kind) + prints
+  e2e-k8s:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          config: k8s/kind-config.yaml
+          cluster_name: gtporte
+      - name: Build, load e deploy
+        run: ./scripts/kind-up.sh
+      - name: Smoke test
+        run: ./scripts/smoke-test.sh
+      - name: Evidências (kubectl, prints)
+        run: |
+          pip install playwright && playwright install --with-deps chromium
+          source <(sed 's/^/export /' .env)
+          ./scripts/evidence.sh k8s
+      - name: Demonstra alerta (escala web-estudante para 0)
+        run: |
+          source <(sed 's/^/export /' .env)
+          ./scripts/demo-alert.sh k8s stop
+          sleep 270
+          python3 scripts/capture_evidence.py --env k8s --out evidencias/k8s-alerta --wait 5
+          kubectl -n monitoring logs deploy/alert-sink > evidencias/k8s-alerta/alert-sink-webhook.txt
+          ./scripts/demo-alert.sh k8s start
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evidencias-k8s, path: evidencias/ }
+      - if: failure()
+        run: |
+          kubectl get pods -A
+          kubectl -n gtporte describe pods | tail -150
