@@ -1,6 +1,6 @@
 Name:                   web-admin
 Namespace:              gtporte
-CreationTimestamp:      Mon, 30 Nov 2026 15:14:54 +0000
+CreationTimestamp:      Mon, 30 Nov 2026 15:33:00 +0000
 Labels:                 app=web-admin
                         app.kubernetes.io/part-of=gtporte
 Annotations:            deployment.kubernetes.io/revision: 1
@@ -30,7 +30,7 @@ Pod Template:
     Environment Variables from:
       gtporte-config-dbbk2hgmm8  ConfigMap  Optional: false
     Environment:
-      SUPABASE_ANON_KEY:  <set to the key 'ANON_KEY' in secret 'gtporte-secrets-t7khg9kg25'>  Optional: false
+      SUPABASE_ANON_KEY:  <set to the key 'ANON_KEY' in secret 'gtporte-secrets-mgd7726kt9'>  Optional: false
     Mounts:               <none>
    nginx-exporter:
     Image:      nginx/nginx-prometheus-exporter:1.3.0
@@ -55,8 +55,8 @@ Conditions:
   Available      True    MinimumReplicasAvailable
   Progressing    True    NewReplicaSetAvailable
 OldReplicaSets:  <none>
-NewReplicaSet:   web-admin-5cdcffb7d4 (2/2 replicas created)
+NewReplicaSet:   web-admin-7d58f694b9 (2/2 replicas created)
 Events:
   Type    Reason             Age    From                   Message
   ----    ------             ----   ----                   -------
-  Normal  ScalingReplicaSet  3m23s  deployment-controller  Scaled up replica set web-admin-5cdcffb7d4 from 0 to 2
+  Normal  ScalingReplicaSet  4m50s  deployment-controller  Scaled up replica set web-admin-7d58f694b9 from 0 to 2

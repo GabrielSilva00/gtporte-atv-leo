@@ -1,1 +1,168 @@
 Listening on ports 8080 for http, and 8443 for https.
+{
+    "path": "/",
+    "headers": {
+        "host": "alert-sink.monitoring.svc:8080",
+        "user-agent": "Grafana",
+        "content-length": "2067",
+        "content-type": "application/json",
+        "accept-encoding": "gzip"
+    },
+    "method": "POST",
+    "body": "{\"receiver\":\"gtporte-webhook\",\"status\":\"firing\",\"alerts\":[{\"status\":\"firing\",\"labels\":{\"alertname\":\"Container reiniciando\",\"grafana_folder\":\"GTPORTE\",\"pod\":\"migrator-9n4r8\",\"severity\":\"critical\"},\"annotations\":{\"summary\":\"Mais de 2 reinícios nos últimos 15 minutos\"},\"startsAt\":\"2026-11-30T15:36:00Z\",\"endsAt\":\"0001-01-01T00:00:00Z\",\"generatorURL\":\"http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1\",\"fingerprint\":\"211d02c883629c66\",\"silenceURL\":\"http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DContainer+reiniciando\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=pod%3Dmigrator-9n4r8\\u0026matcher=severity%3Dcritical\\u0026orgId=1\",\"dashboardURL\":\"\",\"panelURL\":\"\",\"values\":{\"A\":3.200942857142857,\"B\":3.200942857142857,\"C\":1},\"valueString\":\"[ var='A' labels={pod=migrator-9n4r8} value=3.200942857142857 ], [ var='B' labels={pod=migrator-9n4r8} value=3.200942857142857 ], [ var='C' labels={pod=migrator-9n4r8} value=1 ]\"}],\"groupLabels\":{\"alertname\":\"Container reiniciando\"},\"commonLabels\":{\"alertname\":\"Container reiniciando\",\"grafana_folder\":\"GTPORTE\",\"pod\":\"migrator-9n4r8\",\"severity\":\"critical\"},\"commonAnnotations\":{\"summary\":\"Mais de 2 reinícios nos últimos 15 minutos\"},\"externalURL\":\"http://localhost:3000/\",\"version\":\"1\",\"groupKey\":\"{}/{}:{alertname=\\\"Container reiniciando\\\"}\",\"truncatedAlerts\":0,\"orgId\":1,\"title\":\"[FIRING:1] Container reiniciando (GTPORTE migrator-9n4r8 critical)\",\"state\":\"alerting\",\"message\":\"**Firing**\\n\\nValue: A=3.200942857142857, B=3.200942857142857, C=1\\nLabels:\\n - alertname = Container reiniciando\\n - grafana_folder = GTPORTE\\n - pod = migrator-9n4r8\\n - severity = critical\\nAnnotations:\\n - summary = Mais de 2 reinícios nos últimos 15 minutos\\nSource: http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1\\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DContainer+reiniciando\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=pod%3Dmigrator-9n4r8\\u0026matcher=severity%3Dcritical\\u0026orgId=1\\n\"}",
+    "fresh": false,
+    "hostname": "alert-sink.monitoring.svc",
+    "ip": "::ffff:10.244.1.13",
+    "ips": [],
+    "protocol": "http",
+    "query": {},
+    "subdomains": [
+        "alert-sink"
+    ],
+    "xhr": false,
+    "os": {
+        "hostname": "alert-sink-76d7594b5f-crn6j"
+    },
+    "connection": {},
+    "json": {
+        "receiver": "gtporte-webhook",
+        "status": "firing",
+        "alerts": [
+            {
+                "status": "firing",
+                "labels": {
+                    "alertname": "Container reiniciando",
+                    "grafana_folder": "GTPORTE",
+                    "pod": "migrator-9n4r8",
+                    "severity": "critical"
+                },
+                "annotations": {
+                    "summary": "Mais de 2 reinícios nos últimos 15 minutos"
+                },
+                "startsAt": "2026-11-30T15:36:00Z",
+                "endsAt": "0001-01-01T00:00:00Z",
+                "generatorURL": "http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1",
+                "fingerprint": "211d02c883629c66",
+                "silenceURL": "http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-9n4r8&matcher=severity%3Dcritical&orgId=1",
+                "dashboardURL": "",
+                "panelURL": "",
+                "values": {
+                    "A": 3.200942857142857,
+                    "B": 3.200942857142857,
+                    "C": 1
+                },
+                "valueString": "[ var='A' labels={pod=migrator-9n4r8} value=3.200942857142857 ], [ var='B' labels={pod=migrator-9n4r8} value=3.200942857142857 ], [ var='C' labels={pod=migrator-9n4r8} value=1 ]"
+            }
+        ],
+        "groupLabels": {
+            "alertname": "Container reiniciando"
+        },
+        "commonLabels": {
+            "alertname": "Container reiniciando",
+            "grafana_folder": "GTPORTE",
+            "pod": "migrator-9n4r8",
+            "severity": "critical"
+        },
+        "commonAnnotations": {
+            "summary": "Mais de 2 reinícios nos últimos 15 minutos"
+        },
+        "externalURL": "http://localhost:3000/",
+        "version": "1",
+        "groupKey": "{}/{}:{alertname=\"Container reiniciando\"}",
+        "truncatedAlerts": 0,
+        "orgId": 1,
+        "title": "[FIRING:1] Container reiniciando (GTPORTE migrator-9n4r8 critical)",
+        "state": "alerting",
+        "message": "**Firing**\n\nValue: A=3.200942857142857, B=3.200942857142857, C=1\nLabels:\n - alertname = Container reiniciando\n - grafana_folder = GTPORTE\n - pod = migrator-9n4r8\n - severity = critical\nAnnotations:\n - summary = Mais de 2 reinícios nos últimos 15 minutos\nSource: http://localhost:3000/alerting/grafana/gtp-restarts/view?orgId=1\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DContainer+reiniciando&matcher=grafana_folder%3DGTPORTE&matcher=pod%3Dmigrator-9n4r8&matcher=severity%3Dcritical&orgId=1\n"
+    }
+}
+::ffff:10.244.1.13 - - [30/Nov/2026:15:36:17 +0000] "POST / HTTP/1.1" 200 5194 "-" "Grafana"
+{
+    "path": "/",
+    "headers": {
+        "host": "alert-sink.monitoring.svc:8080",
+        "user-agent": "Grafana",
+        "content-length": "3763",
+        "content-type": "application/json",
+        "accept-encoding": "gzip"
+    },
+    "method": "POST",
+    "body": "{\"receiver\":\"gtporte-webhook\",\"status\":\"firing\",\"alerts\":[{\"status\":\"firing\",\"labels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"app\":\"exporter-gtporte\",\"grafana_folder\":\"GTPORTE\",\"instance\":\"exporter-gtporte-854dc9bdbd-rfrqj\",\"job\":\"exporter-gtporte\",\"namespace\":\"gtporte\",\"pod\":\"exporter-gtporte-854dc9bdbd-rfrqj\",\"severity\":\"critical\",\"target\":\"web-estudante\"},\"annotations\":{\"summary\":\"O componente web-estudante não responde ao probe há mais de 2 minutos\"},\"startsAt\":\"2026-11-30T15:42:00Z\",\"endsAt\":\"0001-01-01T00:00:00Z\",\"generatorURL\":\"http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\",\"fingerprint\":\"df67cf0e03dfda35\",\"silenceURL\":\"http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DComponente+GTPORTE+fora+do+ar\\u0026matcher=app%3Dexporter-gtporte\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=instance%3Dexporter-gtporte-854dc9bdbd-rfrqj\\u0026matcher=job%3Dexporter-gtporte\\u0026matcher=namespace%3Dgtporte\\u0026matcher=pod%3Dexporter-gtporte-854dc9bdbd-rfrqj\\u0026matcher=severity%3Dcritical\\u0026matcher=target%3Dweb-estudante\\u0026orgId=1\",\"dashboardURL\":\"\",\"panelURL\":\"\",\"values\":{\"A\":0,\"B\":0,\"C\":1},\"valueString\":\"[ var='A' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=0 ], [ var='B' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=0 ], [ var='C' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=1 ]\"}],\"groupLabels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"target\":\"web-estudante\"},\"commonLabels\":{\"alertname\":\"Componente GTPORTE fora do ar\",\"app\":\"exporter-gtporte\",\"grafana_folder\":\"GTPORTE\",\"instance\":\"exporter-gtporte-854dc9bdbd-rfrqj\",\"job\":\"exporter-gtporte\",\"namespace\":\"gtporte\",\"pod\":\"exporter-gtporte-854dc9bdbd-rfrqj\",\"severity\":\"critical\",\"target\":\"web-estudante\"},\"commonAnnotations\":{\"summary\":\"O componente web-estudante não responde ao probe há mais de 2 minutos\"},\"externalURL\":\"http://localhost:3000/\",\"version\":\"1\",\"groupKey\":\"{}/{}:{alertname=\\\"Componente GTPORTE fora do ar\\\", target=\\\"web-estudante\\\"}\",\"truncatedAlerts\":0,\"orgId\":1,\"title\":\"[FIRING:1] Componente GTPORTE fora do ar web-estudante (exporter-gtporte GTPORTE exporter-gtporte-854dc9bdbd-rfrqj exporter-gtporte gtporte exporter-gtporte-854dc9bdbd-rfrqj critical)\",\"state\":\"alerting\",\"message\":\"**Firing**\\n\\nValue: A=0, B=0, C=1\\nLabels:\\n - alertname = Componente GTPORTE fora do ar\\n - app = exporter-gtporte\\n - grafana_folder = GTPORTE\\n - instance = exporter-gtporte-854dc9bdbd-rfrqj\\n - job = exporter-gtporte\\n - namespace = gtporte\\n - pod = exporter-gtporte-854dc9bdbd-rfrqj\\n - severity = critical\\n - target = web-estudante\\nAnnotations:\\n - summary = O componente web-estudante não responde ao probe há mais de 2 minutos\\nSource: http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana\\u0026matcher=alertname%3DComponente+GTPORTE+fora+do+ar\\u0026matcher=app%3Dexporter-gtporte\\u0026matcher=grafana_folder%3DGTPORTE\\u0026matcher=instance%3Dexporter-gtporte-854dc9bdbd-rfrqj\\u0026matcher=job%3Dexporter-gtporte\\u0026matcher=namespace%3Dgtporte\\u0026matcher=pod%3Dexporter-gtporte-854dc9bdbd-rfrqj\\u0026matcher=severity%3Dcritical\\u0026matcher=target%3Dweb-estudante\\u0026orgId=1\\n\"}",
+    "fresh": false,
+    "hostname": "alert-sink.monitoring.svc",
+    "ip": "::ffff:10.244.1.13",
+    "ips": [],
+    "protocol": "http",
+    "query": {},
+    "subdomains": [
+        "alert-sink"
+    ],
+    "xhr": false,
+    "os": {
+        "hostname": "alert-sink-76d7594b5f-crn6j"
+    },
+    "connection": {},
+    "json": {
+        "receiver": "gtporte-webhook",
+        "status": "firing",
+        "alerts": [
+            {
+                "status": "firing",
+                "labels": {
+                    "alertname": "Componente GTPORTE fora do ar",
+                    "app": "exporter-gtporte",
+                    "grafana_folder": "GTPORTE",
+                    "instance": "exporter-gtporte-854dc9bdbd-rfrqj",
+                    "job": "exporter-gtporte",
+                    "namespace": "gtporte",
+                    "pod": "exporter-gtporte-854dc9bdbd-rfrqj",
+                    "severity": "critical",
+                    "target": "web-estudante"
+                },
+                "annotations": {
+                    "summary": "O componente web-estudante não responde ao probe há mais de 2 minutos"
+                },
+                "startsAt": "2026-11-30T15:42:00Z",
+                "endsAt": "0001-01-01T00:00:00Z",
+                "generatorURL": "http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1",
+                "fingerprint": "df67cf0e03dfda35",
+                "silenceURL": "http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DComponente+GTPORTE+fora+do+ar&matcher=app%3Dexporter-gtporte&matcher=grafana_folder%3DGTPORTE&matcher=instance%3Dexporter-gtporte-854dc9bdbd-rfrqj&matcher=job%3Dexporter-gtporte&matcher=namespace%3Dgtporte&matcher=pod%3Dexporter-gtporte-854dc9bdbd-rfrqj&matcher=severity%3Dcritical&matcher=target%3Dweb-estudante&orgId=1",
+                "dashboardURL": "",
+                "panelURL": "",
+                "values": {
+                    "A": 0,
+                    "B": 0,
+                    "C": 1
+                },
+                "valueString": "[ var='A' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=0 ], [ var='B' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=0 ], [ var='C' labels={__name__=gtporte_probe_success, app=exporter-gtporte, instance=exporter-gtporte-854dc9bdbd-rfrqj, job=exporter-gtporte, namespace=gtporte, pod=exporter-gtporte-854dc9bdbd-rfrqj, target=web-estudante} value=1 ]"
+            }
+        ],
+        "groupLabels": {
+            "alertname": "Componente GTPORTE fora do ar",
+            "target": "web-estudante"
+        },
+        "commonLabels": {
+            "alertname": "Componente GTPORTE fora do ar",
+            "app": "exporter-gtporte",
+            "grafana_folder": "GTPORTE",
+            "instance": "exporter-gtporte-854dc9bdbd-rfrqj",
+            "job": "exporter-gtporte",
+            "namespace": "gtporte",
+            "pod": "exporter-gtporte-854dc9bdbd-rfrqj",
+            "severity": "critical",
+            "target": "web-estudante"
+        },
+        "commonAnnotations": {
+            "summary": "O componente web-estudante não responde ao probe há mais de 2 minutos"
+        },
+        "externalURL": "http://localhost:3000/",
+        "version": "1",
+        "groupKey": "{}/{}:{alertname=\"Componente GTPORTE fora do ar\", target=\"web-estudante\"}",
+        "truncatedAlerts": 0,
+        "orgId": 1,
+        "title": "[FIRING:1] Componente GTPORTE fora do ar web-estudante (exporter-gtporte GTPORTE exporter-gtporte-854dc9bdbd-rfrqj exporter-gtporte gtporte exporter-gtporte-854dc9bdbd-rfrqj critical)",
+        "state": "alerting",
+        "message": "**Firing**\n\nValue: A=0, B=0, C=1\nLabels:\n - alertname = Componente GTPORTE fora do ar\n - app = exporter-gtporte\n - grafana_folder = GTPORTE\n - instance = exporter-gtporte-854dc9bdbd-rfrqj\n - job = exporter-gtporte\n - namespace = gtporte\n - pod = exporter-gtporte-854dc9bdbd-rfrqj\n - severity = critical\n - target = web-estudante\nAnnotations:\n - summary = O componente web-estudante não responde ao probe há mais de 2 minutos\nSource: http://localhost:3000/alerting/grafana/gtp-component-down/view?orgId=1\nSilence: http://localhost:3000/alerting/silence/new?alertmanager=grafana&matcher=alertname%3DComponente+GTPORTE+fora+do+ar&matcher=app%3Dexporter-gtporte&matcher=grafana_folder%3DGTPORTE&matcher=instance%3Dexporter-gtporte-854dc9bdbd-rfrqj&matcher=job%3Dexporter-gtporte&matcher=namespace%3Dgtporte&matcher=pod%3Dexporter-gtporte-854dc9bdbd-rfrqj&matcher=severity%3Dcritical&matcher=target%3Dweb-estudante&orgId=1\n"
+    }
+}
+::ffff:10.244.1.13 - - [30/Nov/2026:15:42:10 +0000] "POST / HTTP/1.1" 200 8707 "-" "Grafana"
