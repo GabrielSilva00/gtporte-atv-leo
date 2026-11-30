@@ -53,7 +53,8 @@ spec:
             limits: { cpu: "1", memory: 1Gi }
           volumeMounts:
             - { name: data, mountPath: /var/lib/postgresql/data, subPath: pgdata }
-            - { name: init, mountPath: /docker-entrypoint-initdb.d/init-scripts, readOnly: true }
+            - { name: init, mountPath: /docker-entrypoint-initdb.d/init-scripts/99-roles.sql, subPath: 99-roles.sql, readOnly: true }
+            - { name: init, mountPath: /docker-entrypoint-initdb.d/init-scripts/99-jwt.sql, subPath: 99-jwt.sql, readOnly: true }
       volumes:
         - name: init
           configMap: { name: db-init }

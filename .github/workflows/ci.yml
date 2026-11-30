@@ -164,4 +164,5 @@ jobs:
       - if: failure()
         run: |
           kubectl get pods -A
-          kubectl -n gtporte describe pods | tail -150
+          for p in $(kubectl -n gtporte get pods -o name); do echo "=== $p"; kubectl -n gtporte logs $p --all-containers --tail=30 2>&1 || true; kubectl -n gtporte logs $p --previous --all-containers --tail=30 2>&1 || true; done
+          kubectl -n gtporte logs statefulset/db --tail=60 || true
