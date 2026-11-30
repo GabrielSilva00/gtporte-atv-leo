@@ -5,17 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          docker version --format 'server {{.Server.Version}}'; docker info | grep -iE "storage driver|driver-type|cgroup|containerd"
-          docker run -d --name web --label com.docker.compose.service=web nginx:alpine
-          docker run -d --name cadvisor --privileged -p 8088:8080 \
-            -v /:/rootfs:ro -v /var/run:/var/run:ro -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro -v /dev/disk/:/dev/disk:ro \
-            gcr.io/cadvisor/cadvisor:v0.49.1 --docker_only=true --store_container_labels=false --whitelisted_container_labels=com.docker.compose.service
-          sleep 25
-          echo "--- v0.49.1 amostra"; curl -s localhost:8088/metrics | grep -E '^container_cpu_usage_seconds_total' | head -5
-          docker rm -f cadvisor >/dev/null
-          docker run -d --name cadvisor2 --privileged -p 8089:8080 \
-            -v /:/rootfs:ro -v /var/run:/var/run:ro -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro -v /dev/disk/:/dev/disk:ro \
-            ghcr.io/google/cadvisor:v0.53.0 --docker_only=true --store_container_labels=false --whitelisted_container_labels=com.docker.compose.service
-          sleep 25
-          echo "--- v0.53.0 amostra"; curl -s localhost:8089/metrics | grep -E '^container_cpu_usage_seconds_total' | head -5
-          docker logs cadvisor2 2>&1 | grep -iE "error|fail" | head -8
+          docker run -d --name web --label com.docker.compose.service=web nginx:alpine >/dev/null
+          i=0
+          for img in ghcr.io/google/cadvisor:latest ghcr.io/google/cadvisor:v0.55.1 ghcr.io/google/cadvisor:v0.54.1 gcr.io/cadvisor/cadvisor:latest; do
+            for extra in "" "-v /var/lib/containerd:/var/lib/containerd:ro -v /run/containerd:/run/containerd:ro"; do
+              i=$((i+1))
+              echo "=== [$i] $img extra='$extra'"
+              docker rm -f cad >/dev/null 2>&1
+              docker run -d --name cad --privileged -p 9${i}00:8080 $extra \
+                -v /:/rootfs:ro -v /var/run:/var/run:ro -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro -v /dev/disk/:/dev/disk:ro \
+                $img --docker_only=true --store_container_labels=false --whitelisted_container_labels=com.docker.compose.service >/dev/null 2>&1 || { echo "pull/run falhou"; continue; }
+              sleep 20
+              echo "versão: $(docker logs cad 2>&1 | grep -m1 -oE 'cAdvisor version [^ ]*')"
+              echo "erros layer: $(docker logs cad 2>&1 | grep -c 'read-write layer')"
+              curl -s localhost:9${i}00/metrics | grep -E '^container_cpu_usage_seconds_total.*compose' | head -2
+            done
+          done
